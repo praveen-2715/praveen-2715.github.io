@@ -3,46 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pravin K — VLSI &amp; RTL Design Engineer</title>
+  <title>Pravin K — Portfolio</title>
   <meta name="description" content="Portfolio of Pravin K — Electronics Engineering (VLSI), Verilog HDL, SystemVerilog, FPGA prototyping, and low-power AXI4-Stream FIFO design." />
-  <meta property="og:title" content="Pravin K — VLSI & RTL Design Engineer" />
-  <meta property="og:description" content="Low-power RTL design, FPGA prototyping, TechKuBiK 2026 First Prize winner, and IRJAEH published author." />
-  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #000000;
-      --bg-2: #0a0a0a;
-      --surface: rgba(14, 14, 14, 0.9);
-      --border: rgba(255, 255, 255, 0.14);
-      --border-glow: rgba(56, 189, 248, 0.65);
+      --surface: #0b0e14;
+      --surface-2: #111622;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-glow: rgba(56, 189, 248, 0.55);
       --text: #ffffff;
-      --muted: #cbd5e1;
+      --muted: #a1a1aa;
       --accent: #38bdf8;
-      --emerald: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* Subtle circuit grid background */
     body::before {
       content: "";
       position: fixed;
@@ -55,159 +44,180 @@
       z-index: -2;
     }
 
-    /* Ambient glow orbs */
-    .glow-orb {
+    .glow {
       position: fixed;
+      width: 420px;
+      height: 420px;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.22;
+      background: var(--accent);
+      filter: blur(150px);
+      opacity: 0.14;
       pointer-events: none;
       z-index: -1;
     }
-    .glow-1 {
-      width: 420px;
-      height: 420px;
-      background: #0ea5e9;
-      top: -120px;
-      left: -80px;
-    }
-    .glow-2 {
-      width: 380px;
-      height: 380px;
-      background: #38bdf8;
-      bottom: 8%;
-      right: -100px;
-    }
+    .glow-tl { top: -140px; left: -100px; }
+    .glow-br { bottom: -120px; right: -100px; }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Sticky Glass Nav */
+    /* Navbar */
     nav {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 9, 15, 0.72);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      height: 62px;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
     }
 
     .brand {
       font-family: "Space Grotesk", sans-serif;
       font-weight: 700;
       font-size: 1.05rem;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
       color: var(--text);
-    }
-
-    .brand span {
-      color: var(--accent);
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
-      gap: 22px;
-      font-size: 0.88rem;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
     }
 
     .nav-links a {
       color: var(--muted);
-      transition: color 0.2s;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover, .nav-links a.active {
       color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-family: "Inter", sans-serif;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .cmd-btn:hover {
+      border-color: var(--border-glow);
+      color: var(--text);
+    }
+
+    .kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      background: #000000;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--muted);
     }
 
     /* Hero */
     .hero {
-      padding: 80px 0 56px;
+      padding: 76px 0 64px;
     }
 
     .hero-grid {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 40px;
-      flex-wrap: wrap-reverse;
+      gap: 48px;
+      flex-wrap: wrap;
     }
 
-    .hero-text {
-      flex: 1 1 500px;
-    }
-
-    .hero-photo-wrap {
-      flex: 0 0 220px;
+    .photo-box {
+      position: relative;
+      flex: 0 0 270px;
       margin: 0 auto;
     }
 
     .hero-photo {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
+      width: 270px;
+      height: 300px;
       object-fit: cover;
       object-position: top center;
-      border: 3px solid var(--accent);
-      box-shadow: 0 0 36px rgba(56, 189, 248, 0.28);
-      background: #111111;
+      border-radius: 18px;
+      border: 2px solid var(--border-glow);
+      box-shadow: 0 18px 50px rgba(56, 189, 248, 0.18);
       display: block;
+      background: #111;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .float-badge {
+      position: absolute;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      color: var(--emerald);
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin-bottom: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: rgba(11, 14, 20, 0.94);
+      border: 1px solid var(--border-glow);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+    .fb-left { top: 34px; left: -24px; }
+    .fb-right { top: 112px; right: -24px; }
+
+    .hero-text {
+      flex: 1 1 420px;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
     }
 
     h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
       font-weight: 700;
       line-height: 1.08;
-      letter-spacing: -1.2px;
+      letter-spacing: -1px;
       margin-bottom: 18px;
     }
 
-    .gradient-text {
-      color: var(--accent);
-    }
+    h1 span { color: var(--accent); }
 
     .hero-desc {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--muted);
-      max-width: 660px;
+      max-width: 600px;
       margin-bottom: 28px;
     }
 
@@ -224,52 +234,23 @@
       padding: 11px 20px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      transition: border-color 0.22s, transform 0.18s, box-shadow 0.22s;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
     }
 
     .btn:hover {
       border-color: var(--border-glow);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.15);
     }
 
     .btn-primary {
       background: var(--accent);
-      border-color: var(--accent);
       color: #000000;
-    }
-
-    /* Impact Stats Strip */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-top: 48px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      backdrop-filter: blur(10px);
-    }
-
-    .stat-num {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 2px;
+      border-color: var(--accent);
     }
 
     /* Sections */
@@ -278,13 +259,8 @@
       border-top: 1px solid var(--border);
     }
 
-    .section-eyebrow {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      margin-bottom: 6px;
+    .section-head {
+      margin-bottom: 28px;
     }
 
     h2 {
@@ -292,8 +268,49 @@
       font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: -0.4px;
-      margin-bottom: 24px;
     }
+
+    .accent-bar {
+      width: 56px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 99px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.22s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card ul { margin-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
 
     .grid-2 {
       display: grid;
@@ -303,153 +320,279 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      transition: border-color 0.25s, transform 0.22s;
-    }
-
-    .card:hover {
-      border-color: var(--border-glow);
-      transform: translateY(-3px);
-    }
-
-    .card h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.18rem;
-      margin-bottom: 6px;
-    }
-
-    .meta {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .card p, .card li {
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .card ul {
-      margin-left: 18px;
-      margin-top: 8px;
-    }
-
-    .card li {
-      margin-bottom: 6px;
-    }
-
-    .tags {
+    /* Skill Radar + Rings */
+    .rings-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .ring-item {
+      text-align: center;
+      width: 96px;
+    }
+
+    .ring-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .skill-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
       margin-top: 14px;
     }
 
+    .skill-tile {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    /* Achievements 2x2 */
+    .ach-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .ach-icon {
+      flex: 0 0 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Tags & Links */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .tag {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.74rem;
-      background: rgba(15, 23, 42, 0.85);
+      background: #000000;
       border: 1px solid var(--border);
-      color: #e2e8f0;
+      color: #e4e4e7;
       padding: 4px 10px;
       border-radius: 6px;
     }
 
     .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 16px;
+      display: inline-block;
+      margin-top: 14px;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--accent);
     }
 
-    .project-link:hover {
-      text-decoration: underline;
+    .project-link:hover { text-decoration: underline; }
+
+    /* Contact 3-col */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
 
-    /* Timeline */
-    .timeline {
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .social-btn {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    .msg-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+    .msg-form input, .msg-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #000000;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .msg-form input:focus, .msg-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Command Palette Modal */
+    .palette-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+      z-index: 100;
+    }
+
+    .palette-backdrop.open { display: flex; }
+
+    .palette {
+      width: min(560px, 92vw);
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .palette-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+    }
+
+    .palette-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .palette-search {
+      width: 100%;
+      padding: 14px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .palette-list {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .palette-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .palette-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .palette-item span.hash {
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
+      padding: 28px 0 40px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.82rem;
     }
 
-    @media (max-width: 640px) {
-      .nav-links {
-        display: none;
-      }
-      .hero {
-        padding: 58px 0 42px;
-      }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .fb-left { left: 8px; }
+      .fb-right { right: 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="glow-orb glow-1"></div>
-  <div class="glow-orb glow-2"></div>
+  <div class="glow glow-tl"></div>
+  <div class="glow glow-br"></div>
 
+  <!-- NAVBAR -->
   <nav>
     <div class="container nav-inner">
-      <div class="brand">PRAVIN<span>.VLSI</span></div>
+      <div class="brand">PRAVIN K</div>
       <div class="nav-links">
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
+        <a href="#about" class="active">About</a>
         <a href="#experience">Experience</a>
-        <a href="#achievements">Awards</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#achievements">Achievements</a>
         <a href="#contact">Contact</a>
       </div>
+      <button class="cmd-btn" id="openPalette">
+        &#8984; Commands <span class="kbd">Ctrl+K</span>
+      </button>
     </div>
   </nav>
 
   <main class="container">
     <!-- HERO -->
-    <header class="hero">
+    <header class="hero" id="about">
       <div class="hero-grid">
+        <div class="photo-box">
+          <img src="photo.jpg" alt="Pravin K" class="hero-photo" />
+          <div class="float-badge fb-left">&lt;/&gt; Verilog</div>
+          <div class="float-badge fb-right">Vivado</div>
+        </div>
         <div class="hero-text">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            Open to VLSI / RTL Design &amp; Verification Opportunities
-          </div>
-          <h1>
-            Building <span class="gradient-text">Low-Power Digital Hardware</span><br />
-            from RTL to FPGA.
-          </h1>
+          <div class="eyebrow">Electronics Engineering (VLSI)</div>
+          <h1>Hi, I'm <span>Pravin K</span></h1>
           <p class="hero-desc">
-            Hi, I'm <strong>Pravin K</strong> — Electronics Engineering (VLSI) student at Muthayammal Engineering College
-            with hands-on experience in <strong>Verilog HDL</strong>, <strong>SystemVerilog (Basics)</strong>, and
-            <strong>Xilinx Vivado</strong>. Winner of <strong>First Prize at TechKuBiK 2026</strong> and published author in <strong>IRJAEH</strong>.
+            Final-year VLSI student with hands-on experience in <strong>Verilog HDL</strong>,
+            <strong>SystemVerilog (Basics)</strong>, and <strong>FPGA design</strong> on Zynq-7000 &amp; Basys 3.
+            First Prize winner at <strong>TechKuBiK 2026</strong> and research paper accepted in <strong>IRJAEH</strong>.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#projects">View Projects &rarr;</a>
@@ -458,75 +601,52 @@
             <a class="btn" href="mailto:pravinkarthikeyan027@gmail.com">Email Me</a>
           </div>
         </div>
-        <div class="hero-photo-wrap">
-          <img src="photo.jpg" alt="Pravin K" class="hero-photo" />
-        </div>
-      </div>
-
-      <div class="stats-grid reveal">
-        <div class="stat-card">
-          <div class="stat-num">78.3%</div>
-          <div class="stat-label">Lower Dynamic Power (AXI FIFO)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">369.5 MHz</div>
-          <div class="stat-label">Estimated Fmax on Zynq-7000</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">1st Prize</div>
-          <div class="stat-label">TechKuBiK 2026 National Expo</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">70% Elite</div>
-          <div class="stat-label">NPTEL Certification (IIT KGP)</div>
-        </div>
       </div>
     </header>
 
-    <!-- SKILLS -->
-    <section id="skills" class="reveal">
-      <div class="section-eyebrow">01 / Technical Arsenal</div>
-      <h2>Skills &amp; Tools</h2>
-      <div class="grid-3">
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="stack">
         <div class="card">
-          <h3>HDLs &amp; Programming</h3>
-          <div class="tags">
-            <span class="tag">Verilog HDL</span>
-            <span class="tag">SystemVerilog (Basics)</span>
-            <span class="tag">C (Basics)</span>
-            <span class="tag">Python (Basics)</span>
-          </div>
+          <h3>Quality Intern (Final Inspection) — Sundram Fasteners Ltd. (TVS)</h3>
+          <div class="meta">HOSUR, TAMIL NADU • AUG 2026 – DEC 2026</div>
+          <ul>
+            <li>Inspected finished components against engineering drawing specifications to detect defects early.</li>
+            <li>Followed quality rules and inspection steps to maintain error-free output and accurate documentation.</li>
+          </ul>
         </div>
         <div class="card">
-          <h3>EDA Tools &amp; FPGAs</h3>
-          <div class="tags">
-            <span class="tag">Xilinx Vivado 2025.2</span>
-            <span class="tag">EDA Playground</span>
-            <span class="tag">Basys 3 (Artix-7)</span>
-            <span class="tag">Zynq-7000 (XC7Z020)</span>
-          </div>
+          <h3>Digital Electronics &amp; VLSI Intern — Codec Technologies Pvt. Ltd.</h3>
+          <div class="meta">ONLINE (AICTE &amp; ICAC APPROVED) • JUN 2026 – JUL 2026</div>
+          <ul>
+            <li>Learned combinational circuits, sequential circuits, and FSM design fundamentals for digital hardware.</li>
+            <li>Practiced RTL coding in Verilog HDL and verified module behavior using waveform simulation.</li>
+          </ul>
         </div>
         <div class="card">
-          <h3>Core VLSI Domains</h3>
-          <div class="tags">
-            <span class="tag">RTL Design</span>
-            <span class="tag">FSM Design</span>
-            <span class="tag">FIFO Design</span>
-            <span class="tag">AXI4-Stream</span>
-            <span class="tag">Clock Gating</span>
-            <span class="tag">Timing &amp; Power</span>
-          </div>
+          <h3>Production Intern (Wire Harnessing &amp; NPD) — Popular Systems</h3>
+          <div class="meta">COIMBATORE, TAMIL NADU • JUN 2025 – JUL 2025</div>
+          <ul>
+            <li>Assisted in wire harnessing assembly, part integration, and prototype building across production stages.</li>
+            <li>Followed manufacturing quality standards, part identification methods, and workplace safety rules.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="reveal">
-      <div class="section-eyebrow">02 / Featured Work</div>
-      <h2>Hardware Projects</h2>
+    <section id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <div class="accent-bar"></div>
+      </div>
       <div class="grid-2">
         <div class="card">
-          <h3>Low Power AXI4-Stream FIFO Buffer</h3>
+          <h3>Low Power AXI4-Stream FIFO Buffer Using Clock Gating</h3>
           <div class="meta">MAIN PROJECT • ZYNQ-7000 • IRJAEH PUBLISHED</div>
           <p>
             8-bit, 8-word AXI4-Stream FIFO in Verilog with TVALID/TREADY handshake,
@@ -543,21 +663,19 @@
             <span class="tag">Clock Gating</span>
             <span class="tag">Vivado 2025.2</span>
           </div>
-          <a class="project-link" href="https://github.com/praveen-2715/Low-Power-AXI-Stream-FIFO" target="_blank">
-            View Project Showcase on GitHub &rarr;
-          </a>
+          <a class="project-link" href="https://github.com/praveen-2715/Low-Power-AXI-Stream-FIFO" target="_blank">View on GitHub &rarr;</a>
         </div>
 
         <div class="card">
-          <h3>Smart Street Light Controller (FPGA)</h3>
-          <div class="meta">MINI PROJECT • BASYS 3 ARTIX-7 • OPEN SOURCE</div>
+          <h3>Smart Street Light Controller on Basys 3 FPGA</h3>
+          <div class="meta">MINI PROJECT • ARTIX-7 • OPEN SOURCE</div>
           <p>
             Automated street light controller using a 3-state FSM (<code>DAY</code> / <code>NIGHT-DIM</code> / <code>NIGHT-ACTIVE</code>)
             and an 8-bit PWM generator (30% standby, 100% active).
           </p>
           <ul>
             <li>Built 27-bit clock divider, 30-second motion timeout counter, and real-time 7-segment state display.</li>
-            <li>Simulated LDR/PIR inputs on SW0/SW1; fixed 7-segment anode/cathode mapping via truth table.</li>
+            <li>Simulated LDR/PIR inputs via SW0/SW1; fixed 7-segment anode/cathode mapping using truth table.</li>
           </ul>
           <div class="tags">
             <span class="tag">Verilog</span>
@@ -565,92 +683,297 @@
             <span class="tag">PWM</span>
             <span class="tag">Basys 3</span>
           </div>
-          <a class="project-link" href="https://github.com/praveen-2715/Smart-Street-Light-Controller" target="_blank">
-            View Source Code on GitHub &rarr;
-          </a>
+          <a class="project-link" href="https://github.com/praveen-2715/Smart-Street-Light-Controller" target="_blank">View on GitHub &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="reveal">
-      <div class="section-eyebrow">03 / Industry Exposure</div>
-      <h2>Internship Experience</h2>
-      <div class="timeline">
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <div class="accent-bar"></div>
+      </div>
+
+      <!-- Radar + Rings -->
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="card" style="text-align: center;">
+          <h3 style="text-align: left;">Skill Radar</h3>
+          <p style="text-align: left; font-size: 0.84rem; margin-bottom: 12px;">A visual snapshot across five VLSI focus areas.</p>
+          <svg viewBox="0 0 260 220" width="260" height="220" style="max-width: 100%;">
+            <!-- Grid pentagons -->
+            <polygon points="130,28 214,89 182,186 78,186 46,89" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+            <polygon points="130,52 190,96 167,165 93,165 70,96" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <polygon points="130,76 166,102 152,144 108,144 94,102" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- Data polygon -->
+            <polygon points="130,44 198,92 162,158 92,162 72,94" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2"/>
+            <!-- Dots -->
+            <circle cx="130" cy="44" r="3.5" fill="#38bdf8"/>
+            <circle cx="198" cy="92" r="3.5" fill="#38bdf8"/>
+            <circle cx="162" cy="158" r="3.5" fill="#38bdf8"/>
+            <circle cx="92" cy="162" r="3.5" fill="#38bdf8"/>
+            <circle cx="72" cy="94" r="3.5" fill="#38bdf8"/>
+            <!-- Labels -->
+            <text x="130" y="18" fill="#cbd5e1" font-size="10" text-anchor="middle" font-family="JetBrains Mono">RTL</text>
+            <text x="226" y="92" fill="#cbd5e1" font-size="10" text-anchor="start" font-family="JetBrains Mono">FPGA</text>
+            <text x="188" y="204" fill="#cbd5e1" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Power</text>
+            <text x="72" y="204" fill="#cbd5e1" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Verify</text>
+            <text x="34" y="92" fill="#cbd5e1" font-size="10" text-anchor="end" font-family="JetBrains Mono">Coding</text>
+          </svg>
+        </div>
+
         <div class="card">
-          <h3>Quality Intern (Final Inspection) — Sundram Fasteners Ltd. (TVS)</h3>
-          <div class="meta">HOSUR, TAMIL NADU • AUG 2026 – DEC 2026</div>
-          <p>Inspected finished components against engineering drawing specifications, identified defects early, and maintained accurate quality documentation.</p>
+          <h3>Proficiency Overview</h3>
+          <p style="font-size: 0.84rem;">Self-rated strengths across core areas.</p>
+          <div class="rings-wrap">
+            <div class="ring-item">
+              <svg width="72" height="72" viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                <circle cx="36" cy="36" r="29" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="182" stroke-dashoffset="36" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+                <text x="36" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">80%</text>
+              </svg>
+              <div class="ring-label">Verilog</div>
+            </div>
+            <div class="ring-item">
+              <svg width="72" height="72" viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                <circle cx="36" cy="36" r="29" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="182" stroke-dashoffset="42" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+                <text x="36" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">77%</text>
+              </svg>
+              <div class="ring-label">FPGA</div>
+            </div>
+            <div class="ring-item">
+              <svg width="72" height="72" viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                <circle cx="36" cy="36" r="29" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="182" stroke-dashoffset="46" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+                <text x="36" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">75%</text>
+              </svg>
+              <div class="ring-label">FSM / FIFO</div>
+            </div>
+            <div class="ring-item">
+              <svg width="72" height="72" viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                <circle cx="36" cy="36" r="29" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="182" stroke-dashoffset="64" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+                <text x="36" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">65%</text>
+              </svg>
+              <div class="ring-label">SV / UVM</div>
+            </div>
+            <div class="ring-item">
+              <svg width="72" height="72" viewBox="0 0 72 72">
+                <circle cx="36" cy="36" r="29" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                <circle cx="36" cy="36" r="29" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="182" stroke-dashoffset="82" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+                <text x="36" y="40" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">55%</text>
+              </svg>
+              <div class="ring-label">C / Python</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorized Skill Tiles -->
+      <div class="grid-3">
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="skill-tiles">
+            <div class="skill-tile">Verilog HDL</div>
+            <div class="skill-tile">SystemVerilog</div>
+            <div class="skill-tile">C (Basics)</div>
+            <div class="skill-tile">Python (Basics)</div>
+          </div>
         </div>
         <div class="card">
-          <h3>Digital Electronics &amp; VLSI Intern — Codec Technologies Pvt. Ltd.</h3>
-          <div class="meta">ONLINE (AICTE &amp; ICAC APPROVED) • JUN 2026 – JUL 2026</div>
-          <p>Learned combinational circuits, sequential circuits, and FSMs; practiced RTL coding in Verilog HDL and verified modules using waveform simulation.</p>
+          <h3>Tools &amp; Hardware</h3>
+          <div class="skill-tiles">
+            <div class="skill-tile">Vivado 2025.2</div>
+            <div class="skill-tile">EDA Playground</div>
+            <div class="skill-tile">Basys 3 FPGA</div>
+            <div class="skill-tile">Zynq-7000</div>
+          </div>
         </div>
         <div class="card">
-          <h3>Production Intern (Wire Harnessing &amp; NPD) — Popular Systems</h3>
-          <div class="meta">COIMBATORE, TAMIL NADU • JUN 2025 – JUL 2025</div>
-          <p>Assisted in wire harnessing assembly, part integration, and prototype building while following manufacturing quality standards and safety rules.</p>
+          <h3>Core Concepts</h3>
+          <div class="skill-tiles">
+            <div class="skill-tile">RTL Design</div>
+            <div class="skill-tile">FSM &amp; FIFO</div>
+            <div class="skill-tile">AXI4-Stream</div>
+            <div class="skill-tile">Clock Gating</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="reveal">
-      <div class="section-eyebrow">04 / Recognition</div>
-      <h2>Achievements &amp; Certifications</h2>
-      <div class="card">
-        <ul>
-          <li><strong>First Prize — TechKuBiK 2026 (National Level Project Expo)</strong>, HKBK College of Engineering, Bengaluru (Nov 2026) for <em>Low Power AXI-Stream FIFO Buffer Using Clock Gating Techniques</em>.</li>
-          <li><strong>Research Paper Accepted — IRJAEH:</strong> International Research Journal on Advanced Engineering Hub.</li>
-          <li><strong>NPTEL Online Certification (Elite):</strong> Electronic Waste Management – Issues and Challenges, IIT Kharagpur (Jan–Feb 2025) — <strong>70%</strong>.</li>
-          <li><strong>VLSI Design &amp; Verification Training:</strong> 19-day program by Taras Systems and Solutions (Apr 2026) — SystemVerilog &amp; UVM fundamentals on EDA Playground.</li>
-          <li><strong>Workshop:</strong> Lithium-Ion Battery Technology, METTLE'25, NIT Tiruchirappalli (Feb 2025), by Dr. S. Sudhakar (CSIR).</li>
-        </ul>
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="section-head">
+        <h2>Certifications &amp; Education</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Certifications &amp; Training</h3>
+          <ul>
+            <li><strong>NPTEL Online Certification (Elite):</strong> Electronic Waste Management – Issues and Challenges, IIT Kharagpur (Jan–Feb 2025) — <strong>70%</strong>.</li>
+            <li><strong>VLSI Design &amp; Verification Training:</strong> 19-day program by Taras Systems and Solutions (Apr 2026) — SystemVerilog &amp; UVM on EDA Playground.</li>
+            <li><strong>Workshop:</strong> Lithium-Ion Battery Technology, METTLE'25, NIT Tiruchirappalli (Feb 2025), by Dr. S. Sudhakar (CSIR).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <ul>
+            <li><strong>B.E. Electronics Engineering (VLSI)</strong> — Muthayammal Engineering College, Namakkal (Expected 2027) • <strong>CGPA: 6.89 / 10.0</strong></li>
+            <li><strong>Higher Secondary (12th)</strong> — Ananda Vidhyalaya Matric HSS, Pattanam (2023) • <strong>73.3%</strong></li>
+            <li><strong>Secondary School (10th)</strong> — Ananda Vidhyalaya Matric HSS, Pattanam (2021) • <strong>All Pass</strong></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section id="education" class="reveal">
-      <div class="section-eyebrow">05 / Academics</div>
-      <h2>Education</h2>
-      <div class="card">
-        <h3>B.E. — Electronics Engineering (VLSI Design and Technology)</h3>
-        <div class="meta">MUTHAYAMMAL ENGINEERING COLLEGE, NAMAKKAL • EXPECTED 2027</div>
-        <p>CGPA: 6.89 / 10.0</p>
+    <!-- ACHIEVEMENTS (2x2 Grid) -->
+    <section id="achievements">
+      <div class="section-head">
+        <h2>Achievements</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card ach-card">
+          <div class="ach-icon">#1</div>
+          <div>
+            <h3>First Prize — TechKuBiK 2026</h3>
+            <p>Won 1st place at the National Level Project Expo, HKBK College of Engineering, Bengaluru (Nov 2026) for Low Power AXI-Stream FIFO.</p>
+          </div>
+        </div>
+        <div class="card ach-card">
+          <div class="ach-icon">78%</div>
+          <div>
+            <h3>78.3% Dynamic Power Reduction</h3>
+            <p>Achieved 5.0 mW vs 23.0 mW dynamic power at 100 MHz on Zynq-7000 compared with Forencich <code>axis_fifo</code>.</p>
+          </div>
+        </div>
+        <div class="card ach-card">
+          <div class="ach-icon">PDF</div>
+          <div>
+            <h3>Research Paper — IRJAEH</h3>
+            <p>Paper accepted for publication in the International Research Journal on Advanced Engineering Hub.</p>
+          </div>
+        </div>
+        <div class="card ach-card">
+          <div class="ach-icon">70%</div>
+          <div>
+            <h3>NPTEL Elite Certification</h3>
+            <p>Certified Elite by IIT Kharagpur in Electronic Waste Management – Issues and Challenges (4-week course).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (3-Column) -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Get in Touch</h2>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="stack">
+          <div class="card">
+            <div class="meta" style="margin-bottom: 4px;">EMAIL</div>
+            <p style="color: #fff; font-weight: 600;"><a href="mailto:pravinkarthikeyan027@gmail.com">pravinkarthikeyan027@gmail.com</a></p>
+          </div>
+          <div class="card">
+            <div class="meta" style="margin-bottom: 4px;">PHONE</div>
+            <p style="color: #fff; font-weight: 600;">+91 8220197082</p>
+          </div>
+          <div class="card">
+            <div class="meta" style="margin-bottom: 4px;">LOCATION</div>
+            <p style="color: #fff; font-weight: 600;">Rasipuram, Namakkal, Tamil Nadu</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 12px;">Connect on Socials</h3>
+          <div class="stack">
+            <a class="social-btn" href="https://www.linkedin.com/in/pravin-k-a142632a6" target="_blank">LinkedIn &rarr;</a>
+            <a class="social-btn" href="https://github.com/praveen-2715" target="_blank">GitHub &rarr;</a>
+            <a class="social-btn" href="mailto:pravinkarthikeyan027@gmail.com">Email &rarr;</a>
+          </div>
+        </div>
+
+        <form class="msg-form" action="mailto:pravinkarthikeyan027@gmail.com" method="post" enctype="text/plain">
+          <h3 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 4px;">Send a Message</h3>
+          <input type="text" name="Name" placeholder="Your Name" required />
+          <input type="email" name="Email" placeholder="Your Email" required />
+          <textarea name="Message" rows="3" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary" style="justify-content: center;">Send Message</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="container">
-      <p style="margin-bottom: 10px; color: var(--text); font-weight: 600;">Let's connect &amp; build something impactful.</p>
-      <p>
-        <a href="mailto:pravinkarthikeyan027@gmail.com">pravinkarthikeyan027@gmail.com</a>
-        &nbsp;•&nbsp;
-        <a href="https://www.linkedin.com/in/pravin-k-a142632a6" target="_blank">LinkedIn</a>
-        &nbsp;•&nbsp;
-        <a href="https://github.com/praveen-2715" target="_blank">GitHub</a>
-        &nbsp;•&nbsp;
-        +91 8220197082
-      </p>
-      <p style="margin-top: 12px; font-size: 0.78rem;">© 2026 Pravin K • Rasipuram, Namakkal, Tamil Nadu</p>
-    </div>
+  <footer>
+    <div class="container">© 2026 Pravin K • Rasipuram, Namakkal, Tamil Nadu</div>
   </footer>
 
+  <!-- COMMAND PALETTE -->
+  <div class="palette-backdrop" id="paletteBackdrop">
+    <div class="palette">
+      <div class="palette-head">
+        <span>&#8984; Command Palette</span>
+        <button class="palette-close" id="closePalette">&times;</button>
+      </div>
+      <input type="text" class="palette-search" id="paletteSearch" placeholder="Search sections and actions..." />
+      <div class="palette-list" id="paletteList">
+        <a class="palette-item" href="#about"><span class="hash">#</span> Go to About</a>
+        <a class="palette-item" href="#experience"><span class="hash">#</span> Go to Experience</a>
+        <a class="palette-item" href="#projects"><span class="hash">#</span> Go to Projects</a>
+        <a class="palette-item" href="#skills"><span class="hash">#</span> Go to Skills</a>
+        <a class="palette-item" href="#certifications"><span class="hash">#</span> Go to Certifications &amp; Education</a>
+        <a class="palette-item" href="#achievements"><span class="hash">#</span> Go to Achievements</a>
+        <a class="palette-item" href="#contact"><span class="hash">#</span> Go to Contact</a>
+        <a class="palette-item" href="https://github.com/praveen-2715" target="_blank"><span class="hash">&#8599;</span> Open GitHub</a>
+        <a class="palette-item" href="https://www.linkedin.com/in/pravin-k-a142632a6" target="_blank"><span class="hash">&#8599;</span> Open LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Smooth scroll-reveal animations
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    const backdrop = document.getElementById("paletteBackdrop");
+    const openBtn = document.getElementById("openPalette");
+    const closeBtn = document.getElementById("closePalette");
+    const search = document.getElementById("paletteSearch");
+    const items = Array.from(document.querySelectorAll(".palette-item"));
+
+    function openPalette() {
+      backdrop.classList.add("open");
+      search.value = "";
+      items.forEach((el) => (el.style.display = "flex"));
+      setTimeout(() => search.focus(), 50);
+    }
+
+    function closePalette() {
+      backdrop.classList.remove("open");
+    }
+
+    openBtn.addEventListener("click", openPalette);
+    closeBtn.addEventListener("click", closePalette);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closePalette();
+    });
+    items.forEach((el) => el.addEventListener("click", closePalette));
+
+    search.addEventListener("input", () => {
+      const q = search.value.toLowerCase();
+      items.forEach((el) => {
+        el.style.display = el.textContent.toLowerCase().includes(q) ? "flex" : "none";
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        backdrop.classList.contains("open") ? closePalette() : openPalette();
+      } else if (e.key === "Escape") {
+        closePalette();
+      }
+    });
   </script>
 </body>
 </html>
