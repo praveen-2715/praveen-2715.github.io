@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pravin K — VLSI &amp; RTL Design Portfolio</title>
+  <title>Pravin K — VLSI &amp; RTL Design Engineer</title>
+  <meta name="description" content="Portfolio of Pravin K — Electronics Engineering (VLSI), Verilog HDL, SystemVerilog, FPGA prototyping, and low-power AXI4-Stream FIFO design." />
+  <meta property="og:title" content="Pravin K — VLSI & RTL Design Engineer" />
+  <meta property="og:description" content="Low-power RTL design, FPGA prototyping, TechKuBiK 2026 First Prize winner, and IRJAEH published author." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #000000;
+      --bg-2: #0a0a0a;
+      --surface: rgba(14, 14, 14, 0.9);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.65);
+      --text: #ffffff;
+      --muted: #cbd5e1;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #38bdf8;
     }
 
     * {
@@ -21,11 +30,53 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle circuit grid background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* Ambient glow orbs */
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .glow-1 {
+      width: 420px;
+      height: 420px;
+      background: #0ea5e9;
+      top: -120px;
+      left: -80px;
+    }
+    .glow-2 {
+      width: 380px;
+      height: 380px;
+      background: #38bdf8;
+      bottom: 8%;
+      right: -100px;
     }
 
     a {
@@ -33,45 +84,131 @@
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Header / Hero */
-    header {
-      padding: 64px 0 40px;
+    /* Sticky Glass Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 9, 15, 0.72);
       border-bottom: 1px solid var(--border);
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 62px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      color: var(--text);
+    }
+
+    .brand span {
       color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 4px 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 56px;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap-reverse;
+    }
+
+    .hero-text {
+      flex: 1 1 500px;
+    }
+
+    .hero-photo-wrap {
+      flex: 0 0 220px;
+      margin: 0 auto;
+    }
+
+    .hero-photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.28);
+      background: #111111;
+      display: block;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 5px 13px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
     }
 
     h1 {
-      font-size: 2.5rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
       font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 8px;
+      line-height: 1.08;
+      letter-spacing: -1.2px;
+      margin-bottom: 18px;
     }
 
-    .subtitle {
-      font-size: 1.15rem;
+    .gradient-text {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
       color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 22px;
+      max-width: 660px;
+      margin-bottom: 28px;
     }
 
     .cta-row {
@@ -81,68 +218,120 @@
     }
 
     .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
       font-weight: 600;
       font-size: 0.92rem;
       border: 1px solid var(--border);
-      color: var(--text);
       background: var(--surface);
-      transition: border-color 0.2s, transform 0.15s;
+      color: var(--text);
+      transition: border-color 0.22s, transform 0.18s, box-shadow 0.22s;
     }
 
     .btn:hover {
-      border-color: var(--accent);
-      text-decoration: none;
-      transform: translateY(-1px);
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.15);
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #0f172a;
       border-color: var(--accent);
+      color: #000000;
+    }
+
+    /* Impact Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 48px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     /* Sections */
     section {
-      padding: 44px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
     }
 
-    section:last-of-type {
-      border-bottom: none;
+    .section-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 6px;
     }
 
     h2 {
-      font-size: 1.45rem;
-      margin-bottom: 18px;
-      color: var(--text);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 24px;
     }
 
-    .grid {
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s, transform 0.22s;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-3px);
     }
 
     .card h3 {
-      font-size: 1.08rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.18rem;
       margin-bottom: 6px;
     }
 
     .meta {
-      font-size: 0.85rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
       color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 600;
+      margin-bottom: 12px;
     }
 
     .card p, .card li {
@@ -163,75 +352,142 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .tag {
-      font-size: 0.78rem;
-      background: var(--bg);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 3px 10px;
+      color: #e2e8f0;
+      padding: 4px 10px;
       border-radius: 6px;
     }
 
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 12px;
-      margin: 14px 0;
-    }
-
-    .metric-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .metric-val {
-      font-size: 1.25rem;
-      font-weight: 700;
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
       color: var(--accent);
     }
 
-    .metric-label {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
       text-align: center;
-      padding: 28px 0 40px;
       color: var(--muted);
       font-size: 0.88rem;
-      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 58px 0 42px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="glow-orb glow-1"></div>
+  <div class="glow-orb glow-2"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">PRAVIN<span>.VLSI</span></div>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#achievements">Awards</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
     <!-- HERO -->
-    <header>
-      <div class="badge">Electronics Engineering (VLSI) • Expected 2027</div>
-      <h1>Pravin K</h1>
-      <p class="subtitle">
-        VLSI &amp; RTL Design enthusiast with hands-on experience in <strong>Verilog HDL</strong>,
-        <strong>SystemVerilog (Basics)</strong>, and <strong>FPGA prototyping</strong>.
-        Winner of <strong>First Prize at TechKuBiK 2026</strong> and published author in <strong>IRJAEH</strong>.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/praveen-2715" target="_blank">GitHub Profile</a>
-        <a class="btn" href="https://www.linkedin.com/in/pravin-k-a142632a6" target="_blank">LinkedIn</a>
-        <a class="btn" href="mailto:pravinkarthikeyan027@gmail.com">Email Me</a>
+    <header class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Open to VLSI / RTL Design &amp; Verification Opportunities
+          </div>
+          <h1>
+            Building <span class="gradient-text">Low-Power Digital Hardware</span><br />
+            from RTL to FPGA.
+          </h1>
+          <p class="hero-desc">
+            Hi, I'm <strong>Pravin K</strong> — Electronics Engineering (VLSI) student at Muthayammal Engineering College
+            with hands-on experience in <strong>Verilog HDL</strong>, <strong>SystemVerilog (Basics)</strong>, and
+            <strong>Xilinx Vivado</strong>. Winner of <strong>First Prize at TechKuBiK 2026</strong> and published author in <strong>IRJAEH</strong>.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">View Projects &rarr;</a>
+            <a class="btn" href="https://github.com/praveen-2715" target="_blank">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/pravin-k-a142632a6" target="_blank">LinkedIn</a>
+            <a class="btn" href="mailto:pravinkarthikeyan027@gmail.com">Email Me</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="photo.jpg" alt="Pravin K" class="hero-photo" />
+        </div>
+      </div>
+
+      <div class="stats-grid reveal">
+        <div class="stat-card">
+          <div class="stat-num">78.3%</div>
+          <div class="stat-label">Lower Dynamic Power (AXI FIFO)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">369.5 MHz</div>
+          <div class="stat-label">Estimated Fmax on Zynq-7000</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1st Prize</div>
+          <div class="stat-label">TechKuBiK 2026 National Expo</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">70% Elite</div>
+          <div class="stat-label">NPTEL Certification (IIT KGP)</div>
+        </div>
       </div>
     </header>
 
     <!-- SKILLS -->
-    <section id="skills">
-      <h2>Technical Skills</h2>
-      <div class="grid">
+    <section id="skills" class="reveal">
+      <div class="section-eyebrow">01 / Technical Arsenal</div>
+      <h2>Skills &amp; Tools</h2>
+      <div class="grid-3">
         <div class="card">
           <h3>HDLs &amp; Programming</h3>
           <div class="tags">
@@ -242,7 +498,7 @@
           </div>
         </div>
         <div class="card">
-          <h3>Tools &amp; Hardware</h3>
+          <h3>EDA Tools &amp; FPGAs</h3>
           <div class="tags">
             <span class="tag">Xilinx Vivado 2025.2</span>
             <span class="tag">EDA Playground</span>
@@ -251,100 +507,102 @@
           </div>
         </div>
         <div class="card">
-          <h3>Core Knowledge</h3>
+          <h3>Core VLSI Domains</h3>
           <div class="tags">
-            <span class="tag">Digital VLSI Design</span>
             <span class="tag">RTL Design</span>
             <span class="tag">FSM Design</span>
             <span class="tag">FIFO Design</span>
             <span class="tag">AXI4-Stream</span>
             <span class="tag">Clock Gating</span>
-            <span class="tag">Timing &amp; Power Analysis</span>
+            <span class="tag">Timing &amp; Power</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects">
-      <h2>Featured Projects</h2>
-
-      <div class="card" style="margin-bottom: 16px;">
-        <h3>Low Power AXI4-Stream FIFO Buffer Using Clock Gating</h3>
-        <div class="meta">Main Project • First Prize (TechKuBiK 2026) • Paper Accepted in IRJAEH</div>
-        <p>
-          Designed an 8-bit, 8-word AXI4-Stream FIFO in Verilog with TVALID/TREADY handshake,
-          first-word fall-through read path (distributed RAM), handshake-driven clock-enable gating,
-          and input operand isolation on Zynq-7000 (XC7Z020).
-        </p>
-        <div class="metrics">
-          <div class="metric-box">
-            <div class="metric-val">78.3%</div>
-            <div class="metric-label">Lower Dynamic Power</div>
+    <section id="projects" class="reveal">
+      <div class="section-eyebrow">02 / Featured Work</div>
+      <h2>Hardware Projects</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Low Power AXI4-Stream FIFO Buffer</h3>
+          <div class="meta">MAIN PROJECT • ZYNQ-7000 • IRJAEH PUBLISHED</div>
+          <p>
+            8-bit, 8-word AXI4-Stream FIFO in Verilog with TVALID/TREADY handshake,
+            FWFT read path (distributed RAM), handshake-driven clock-enable gating,
+            and input operand isolation.
+          </p>
+          <ul>
+            <li><strong>5.0 mW vs 23.0 mW</strong> dynamic power (78.3% lower) vs Forencich <code>axis_fifo</code> at 100 MHz.</li>
+            <li><strong>+7.294 ns WNS</strong>, <strong>369.54 MHz Fmax</strong>, 22 LUTs, 10 FFs, 0 BRAM.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Verilog</span>
+            <span class="tag">AXI4-Stream</span>
+            <span class="tag">Clock Gating</span>
+            <span class="tag">Vivado 2025.2</span>
           </div>
-          <div class="metric-box">
-            <div class="metric-val">5.0 mW</div>
-            <div class="metric-label">vs 23.0 mW Baseline</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">369.54 MHz</div>
-            <div class="metric-label">Estimated Fmax</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-val">+7.294 ns</div>
-            <div class="metric-label">WNS @ 100 MHz</div>
-          </div>
+          <a class="project-link" href="https://github.com/praveen-2715/Low-Power-AXI-Stream-FIFO" target="_blank">
+            View Project Showcase on GitHub &rarr;
+          </a>
         </div>
-        <div class="tags">
-          <span class="tag">22 LUTs</span>
-          <span class="tag">10 FFs</span>
-          <span class="tag">0 BRAM</span>
-          <span class="tag">Vivado 2025.2</span>
-          <span class="tag">Team of 3</span>
-        </div>
-        <p style="margin-top: 12px;">
-          <a href="https://github.com/praveen-2715/Low-Power-AXI-Stream-FIFO" target="_blank">View Project on GitHub &rarr;</a>
-        </p>
-      </div>
 
-      <div class="card">
-        <h3>Smart Street Light Controller on Basys 3 FPGA</h3>
-        <div class="meta">Mini Project • Verilog HDL • Xilinx Vivado</div>
-        <ul>
-          <li>Designed a 3-state FSM (DAY / NIGHT-DIM / NIGHT-ACTIVE) with an 8-bit PWM generator (30% standby, 100% active) using onboard switches to simulate LDR and PIR sensors.</li>
-          <li>Built a 27-bit clock divider, 30-second timeout counter, and 7-segment display controller; verified in Vivado and resolved anode/cathode mapping errors using the truth table.</li>
-        </ul>
+        <div class="card">
+          <h3>Smart Street Light Controller (FPGA)</h3>
+          <div class="meta">MINI PROJECT • BASYS 3 ARTIX-7 • OPEN SOURCE</div>
+          <p>
+            Automated street light controller using a 3-state FSM (<code>DAY</code> / <code>NIGHT-DIM</code> / <code>NIGHT-ACTIVE</code>)
+            and an 8-bit PWM generator (30% standby, 100% active).
+          </p>
+          <ul>
+            <li>Built 27-bit clock divider, 30-second motion timeout counter, and real-time 7-segment state display.</li>
+            <li>Simulated LDR/PIR inputs on SW0/SW1; fixed 7-segment anode/cathode mapping via truth table.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Verilog</span>
+            <span class="tag">FSM</span>
+            <span class="tag">PWM</span>
+            <span class="tag">Basys 3</span>
+          </div>
+          <a class="project-link" href="https://github.com/praveen-2715/Smart-Street-Light-Controller" target="_blank">
+            View Source Code on GitHub &rarr;
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- INTERNSHIPS -->
-    <section id="experience">
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="section-eyebrow">03 / Industry Exposure</div>
       <h2>Internship Experience</h2>
-      <div class="grid">
+      <div class="timeline">
         <div class="card">
-          <h3>Quality Intern (Final Inspection)</h3>
-          <div class="meta">Sundram Fasteners Ltd. (TVS) • Aug – Dec 2026</div>
-          <p>Inspected finished components against engineering drawing specifications and maintained accurate quality records.</p>
+          <h3>Quality Intern (Final Inspection) — Sundram Fasteners Ltd. (TVS)</h3>
+          <div class="meta">HOSUR, TAMIL NADU • AUG 2026 – DEC 2026</div>
+          <p>Inspected finished components against engineering drawing specifications, identified defects early, and maintained accurate quality documentation.</p>
         </div>
         <div class="card">
-          <h3>Digital Electronics &amp; VLSI Intern</h3>
-          <div class="meta">Codec Technologies (Online) • Jun – Jul 2026</div>
-          <p>Learned combinational/sequential circuits and FSMs; practiced RTL coding in Verilog HDL with simulation.</p>
+          <h3>Digital Electronics &amp; VLSI Intern — Codec Technologies Pvt. Ltd.</h3>
+          <div class="meta">ONLINE (AICTE &amp; ICAC APPROVED) • JUN 2026 – JUL 2026</div>
+          <p>Learned combinational circuits, sequential circuits, and FSMs; practiced RTL coding in Verilog HDL and verified modules using waveform simulation.</p>
         </div>
         <div class="card">
-          <h3>Production Intern — Wire Harnessing &amp; NPD</h3>
-          <div class="meta">Popular Systems, Coimbatore • Jun – Jul 2025</div>
-          <p>Supported wire harnessing assembly, prototype building, component identification, and quality standards.</p>
+          <h3>Production Intern (Wire Harnessing &amp; NPD) — Popular Systems</h3>
+          <div class="meta">COIMBATORE, TAMIL NADU • JUN 2025 – JUL 2025</div>
+          <p>Assisted in wire harnessing assembly, part integration, and prototype building while following manufacturing quality standards and safety rules.</p>
         </div>
       </div>
     </section>
 
-    <!-- ACHIEVEMENTS & CERTIFICATIONS -->
-    <section id="achievements">
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="reveal">
+      <div class="section-eyebrow">04 / Recognition</div>
       <h2>Achievements &amp; Certifications</h2>
       <div class="card">
         <ul>
-          <li><strong>First Prize — TechKuBiK 2026</strong> (National Level Project Expo), HKBK College of Engineering, Bengaluru (Nov 2026).</li>
+          <li><strong>First Prize — TechKuBiK 2026 (National Level Project Expo)</strong>, HKBK College of Engineering, Bengaluru (Nov 2026) for <em>Low Power AXI-Stream FIFO Buffer Using Clock Gating Techniques</em>.</li>
+          <li><strong>Research Paper Accepted — IRJAEH:</strong> International Research Journal on Advanced Engineering Hub.</li>
           <li><strong>NPTEL Online Certification (Elite):</strong> Electronic Waste Management – Issues and Challenges, IIT Kharagpur (Jan–Feb 2025) — <strong>70%</strong>.</li>
           <li><strong>VLSI Design &amp; Verification Training:</strong> 19-day program by Taras Systems and Solutions (Apr 2026) — SystemVerilog &amp; UVM fundamentals on EDA Playground.</li>
           <li><strong>Workshop:</strong> Lithium-Ion Battery Technology, METTLE'25, NIT Tiruchirappalli (Feb 2025), by Dr. S. Sudhakar (CSIR).</li>
@@ -353,18 +611,46 @@
     </section>
 
     <!-- EDUCATION -->
-    <section id="education">
+    <section id="education" class="reveal">
+      <div class="section-eyebrow">05 / Academics</div>
       <h2>Education</h2>
       <div class="card">
         <h3>B.E. — Electronics Engineering (VLSI Design and Technology)</h3>
-        <div class="meta">Muthayammal Engineering College, Namakkal • Expected 2027</div>
+        <div class="meta">MUTHAYAMMAL ENGINEERING COLLEGE, NAMAKKAL • EXPECTED 2027</div>
         <p>CGPA: 6.89 / 10.0</p>
       </div>
     </section>
+  </main>
 
-    <footer>
-      <p>Pravin K • Rasipuram, Namakkal, Tamil Nadu • +91 8220197082 • <a href="mailto:pravinkarthikeyan027@gmail.com">pravinkarthikeyan027@gmail.com</a></p>
-    </footer>
-  </div>
+  <footer id="contact">
+    <div class="container">
+      <p style="margin-bottom: 10px; color: var(--text); font-weight: 600;">Let's connect &amp; build something impactful.</p>
+      <p>
+        <a href="mailto:pravinkarthikeyan027@gmail.com">pravinkarthikeyan027@gmail.com</a>
+        &nbsp;•&nbsp;
+        <a href="https://www.linkedin.com/in/pravin-k-a142632a6" target="_blank">LinkedIn</a>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/praveen-2715" target="_blank">GitHub</a>
+        &nbsp;•&nbsp;
+        +91 8220197082
+      </p>
+      <p style="margin-top: 12px; font-size: 0.78rem;">© 2026 Pravin K • Rasipuram, Namakkal, Tamil Nadu</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll-reveal animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
