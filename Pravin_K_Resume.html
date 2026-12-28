@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pravin K - Resume</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0.42in 0.5in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Calibri, Arial, Helvetica, sans-serif;
+      color: #111111;
+      background-color: #f4f4f4;
+      line-height: 1.15;
+      font-size: 9.8pt;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      padding: 0.42in 0.5in;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 3px;
+    }
+
+    .contact {
+      font-size: 9.2pt;
+      color: #111111;
+      margin-bottom: 2px;
+    }
+
+    .contact a.link {
+      color: #0b57d0;
+      text-decoration: underline;
+    }
+
+    .contact a.email {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .sep {
+      margin: 0 5px;
+      color: #111111;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 9px;
+    }
+
+    .section-title {
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 9.5pt;
+    }
+
+    .skills p {
+      margin-bottom: 2px;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 6px;
+    }
+
+    .entry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 9.6pt;
+    }
+
+    .entry-date {
+      font-weight: 700;
+      font-size: 9.2pt;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 9.2pt;
+      font-style: italic;
+      color: #222222;
+      margin-bottom: 2px;
+    }
+
+    ul {
+      margin-left: 16px;
+      margin-top: 2px;
+    }
+
+    li {
+      font-size: 9.3pt;
+      margin-bottom: 2px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <div class="header">
+      <h1>PRAVIN K</h1>
+      <div class="contact">
+        Rasipuram, Namakkal, Tamil Nadu
+        <span class="sep">|</span>
+        +91 8220197082
+        <span class="sep">|</span>
+        <a class="email" href="mailto:pravinkarthikeyan027@gmail.com">pravinkarthikeyan027@gmail.com</a>
+      </div>
+      <div class="contact">
+        <a class="link" href="https://www.linkedin.com/in/pravin-k-a142632a6" target="_blank">linkedin.com/in/pravin-k-a142632a6</a>
+        <span class="sep">|</span>
+        GitHub: <a class="link" href="https://github.com/praveen-2715" target="_blank">https://github.com/praveen-2715</a>
+        <span class="sep">|</span>
+        Portfolio: <a class="link" href="https://praveen-2715.github.io" target="_blank">https://praveen-2715.github.io</a>
+      </div>
+    </div>
+
+    <!-- CAREER OBJECTIVE -->
+    <div class="section">
+      <div class="section-title">Career Objective</div>
+      <p>
+        Electronics Engineering (VLSI) student skilled in Verilog HDL, SystemVerilog (Basics), C, and FPGA design,
+        seeking an entry-level role in RTL Design, Verification, or C programming.
+      </p>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">B.E. – Electronics Engineering (VLSI Design and Technology): Muthayammal Engineering College, Namakkal, Tamil Nadu</span>
+          <span class="entry-date">2027</span>
+        </div>
+        <p>CGPA: 6.89</p>
+      </div>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Higher Secondary (12th Standard): Ananda Vidhyalaya Matric Higher Secondary School, Pattanam, Tamil Nadu</span>
+          <span class="entry-date">2023</span>
+        </div>
+        <p>Percentage: 73.3%</p>
+      </div>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Secondary School (10th Standard): Ananda Vidhyalaya Matric Higher Secondary School, Pattanam, Tamil Nadu</span>
+          <span class="entry-date">2021</span>
+        </div>
+        <p>Result: All Pass</p>
+      </div>
+    </div>
+
+    <!-- TECHNICAL SKILLS -->
+    <div class="section">
+      <div class="section-title">Technical Skills</div>
+      <div class="skills">
+        <p><strong>Languages:</strong> Verilog HDL, SystemVerilog (Basics), C programming</p>
+        <p><strong>Software Tools:</strong> Xilinx Vivado 2025.2, EDA Playground</p>
+        <p><strong>Hardware Tools:</strong> Basys 3 FPGA Board (Artix-7), Zynq-7000 (XC7Z020)</p>
+        <p><strong>Core Skills:</strong> Digital VLSI Design, RTL Design, FSM Design, FIFO Design, AXI4-Stream Protocol, Low Power Design (Clock Gating), Timing and Power Analysis</p>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="section">
+      <div class="section-title">Projects</div>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Design and Implementation of Low Power AXI-Stream FIFO Buffer Using Clock Gating Techniques (Main Project)</span>
+        </div>
+        <div class="entry-sub">Tools: Verilog HDL, Xilinx Vivado 2025.2, Zynq-7000 (XC7Z020)</div>
+        <ul>
+          <li>Built an 8-bit, 8-word AXI4-Stream FIFO in Verilog with TVALID/TREADY handshake, fast read path, and clock gating to stop unwanted signal switching and save power when data is idle.</li>
+          <li>Tested all working conditions in Vivado Simulator and reduced dynamic power by 78.3% (5.0 mW vs. 23.0 mW) at 100 MHz with +7.294 ns WNS, 369.54 MHz Fmax, 22 LUTs, 10 FFs, and 0 BRAM; research paper accepted in IRJAEH.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Smart Street Light Controller Using Verilog HDL on Basys 3 FPGA (Mini Project)</span>
+        </div>
+        <div class="entry-sub">Tools: Verilog HDL, Xilinx Vivado, Basys 3 FPGA Board</div>
+        <ul>
+          <li>Created a 3-state controller (DAY, NIGHT-DIM, NIGHT-ACTIVE) with an 8-bit PWM brightness control (30% dim, 100% full) on the Basys 3 FPGA using board switches as light and motion sensors.</li>
+          <li>Added a clock divider, 30-second timer, and 7-segment display to show the active state; tested in Vivado and fixed display pin mapping errors.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INTERNSHIP EXPERIENCE -->
+    <div class="section">
+      <div class="section-title">Internship Experience</div>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Quality Intern (Final Inspection) | Sundram Fasteners Limited (TVS), Hosur, Tamil Nadu</span>
+          <span class="entry-date">Aug 2026 – Dec 2026</span>
+        </div>
+        <ul>
+          <li>Checked finished parts in the Quality department against engineering drawings to find defects early.</li>
+          <li>Followed quality rules and inspection steps to ensure error-free products and accurate records.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Digital Electronics &amp; VLSI Intern | Codec Technologies Pvt. Ltd. (Online — AICTE &amp; ICAC Approved)</span>
+          <span class="entry-date">Jun 2026 – Jul 2026</span>
+        </div>
+        <ul>
+          <li>Learned combinational circuits, sequential circuits, and FSM design basics for digital hardware.</li>
+          <li>Wrote RTL code in Verilog HDL and verified circuit behavior using waveform simulation.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Production Intern – Wire Harnessing &amp; NPD | Popular Systems, Coimbatore, Tamil Nadu</span>
+          <span class="entry-date">Jun 2025 – Jul 2025</span>
+        </div>
+        <ul>
+          <li>Assisted in wire harnessing assembly, part integration, and prototype building across production stages.</li>
+          <li>Followed manufacturing quality standards, part identification methods, and workplace safety rules.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS & CERTIFICATIONS -->
+    <div class="section">
+      <div class="section-title">Achievements &amp; Certifications</div>
+      <div class="entry">
+        <div class="entry-row">
+          <span><strong>National Project Expo (First Prize) – TechKuBiK 2026</strong>, HKBK College, Bengaluru — Low Power AXI-Stream FIFO project.</span>
+          <span class="entry-date">Nov 2026</span>
+        </div>
+        <div class="entry-row" style="margin-top: 3px;">
+          <span><strong>VLSI Design &amp; Verification Training, Taras Systems</strong> — 19-day RTL &amp; verification (SystemVerilog, UVM) on EDA Playground.</span>
+          <span class="entry-date">Apr 2026</span>
+        </div>
+        <div class="entry-row" style="margin-top: 3px;">
+          <span><strong>C &amp; C++ Programming Training</strong> — 20-day program covering C fundamentals and C++ OOP concepts.</span>
+          <span class="entry-date">Feb 2026</span>
+        </div>
+        <div class="entry-row" style="margin-top: 3px;">
+          <span><strong>Workshop – Lithium-Ion Battery Technology</strong>, METTLE'25, NIT Trichy — Energy storage &amp; battery management basics.</span>
+          <span class="entry-date">Feb 2025</span>
+        </div>
+        <div class="entry-row" style="margin-top: 3px;">
+          <span><strong>NPTEL (Elite) – Electronic Waste Management</strong>, IIT Kharagpur — Scored 70% in the 4-week certification.</span>
+          <span class="entry-date">Jan–Feb 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
